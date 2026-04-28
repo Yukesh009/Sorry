@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #2a0a18; /* Dark background matching the UI edges */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile Phone Container */
+        .app-container {
+            width: 100%;
+            max-width: 375px;
+            height: 812px; /* iOS screen ratio */
+            background: linear-gradient(180deg, #fff0f5 0%, #ffd1dc 100%);
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .screen {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d6336c;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #845ef7;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .message-box {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(214, 51, 108, 0.1);
+            color: #d6336c;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            width: 90%;
+        }
+
+        /* Images */
+        img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background-color: #d6336c;
+            color: white;
+            box-shadow: 0 4px 15px rgba(214, 51, 108, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: #845ef7;
+            border: 1px solid #eebefa;
+        }
+
+        /* Forgiveness Meter */
+        .meter-container {
+            width: 90%;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(214, 51, 108, 0.1);
+            margin-top: 20px;
+        }
+
+        .meter-title {
+            color: #d6336c;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .progress-bg {
+            width: 100%;
+            height: 12px;
+            background: #ffe3e3;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+[4/28/2026 6:54 AM] Yu 💗: width: 40%; /* Starts at 40% */
+            background: #d6336c;
+            border-radius: 10px;
+            transition: width 0.8s ease-in-out;
+        }
+
+        .tap-heart {
+            background: #ff87ab;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 135, 171, 0.5);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Final Letter Screen */
+        .letter-paper {
+            background: #fdf6e3;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            width: 95%;
+            text-align: center;
+        }
+
+        .letter-paper p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: #5c4033;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <div class="screen active" id="screen-1">
+            <img src="https://media1.tenor.com/m/wRu3IoxN1qEAAAAC/bored-sad.gif" alt="Bubu Dudu">
+            <h1>I Messed Up, Brindha</h1>
+            <p>😢<br>But I'm ready to make it right.</p>
+            <button class="btn-primary" onclick="nextScreen(2)">Naa solradha kelu kunjulu🥺</button>
+        </div>
+
+        <div class="screen" id="screen-2">
+            <img src="https://media1.tenor.com/m/jv7A2Hj-tBgAAAAC/sad-bubu.gif" alt="Sorry Bunny">
+            <h1>I Know I Hurt You</h1>
+            <div class="message-box">I'm really sorry for that🥺😣.</div>
+            <div class="btn-container">
+                <button class="btn-secondary" onclick="nextScreen(1)">← Back</button>
+                <button class="btn-primary" onclick="nextScreen(3)">Next →</button>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-3">
+             <img src="https://media1.tenor.com/m/v82ifjvW8XIAAAAd/aham-sithi-peace-goma-sithi.gif" alt="Crying Bear">
+            <h1>I'm Truly Sorry</h1>
+            <div class="message-box">Please forgive me becoz you mean so much to me muu😭.</div>
+            <div class="btn-container">
+                <button class="btn-secondary" onclick="nextScreen(2)">← Back</button>
+                <button class="btn-primary" onclick="nextScreen(4)">Next →</button>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-4">
+            <img src="https://media1.tenor.com/m/FlXdPkl-Pn0AAAAC/bubu-dudu-twitter.gif" alt="Hugging Bears">
+            <h1>You Mean Everything</h1>
+            <div class="message-box">I promise I'll be better for you.</div>
+            <div class="btn-container">
+                <button class="btn-secondary" onclick="nextScreen(3)">← Back</button>
+                <button class="btn-primary" onclick="nextScreen(5)">Next →</button>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-5">
+            <div class="meter-container">
+                <div class="meter-title">FORGIVENESS METER ❤️</div>
+                <img src="https://media1.tenor.com/m/YhJpglLJjGoAAAAC/shakespaw.gif" alt="Begging Bear" style="width: 100px; height: 100px;">
+                <div class="progress-bg">
+                    <div class="progress-fill" id="forgive-bar"></div>
+                </div>
+                <p id="forgive-text" style="color: #d6336c; font-weight: bold;">40% FORGIVEN</p>
+                <p style="font-size: 0.75rem; color: #845ef7;">TAP THE HEART TO HEAL MY HEART!</p>
+                <div class="tap-heart" onclick="fillMeter()">🤍</div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-6">
+            <h1 style="font-size: 1.
+[4/28/2026 6:54 AM] Yu 💗: 8rem; text-transform: uppercase;">A Virtual Peace Offering ❤️</h1>
+            <div class="letter-paper">
+                <p style="font-weight: bold; font-size: 1.4rem;">My Dearest Brindha,</p>
+                <p>I'm really sorry, my love. I accidentally or emotionally upset the most precious and adorable person in my life and it's yeww my bae🥺</p>
+                <p>Pliss forgive me becoz i hurt you or if i  wasted even a little of your precious time. I promise I didn't mean to hurt yeww🥺 plisss manuchuru papa nee na enaku romba pudikum muu and yeww are my little one so i just wants to control myself so thappu endhu than maa pliss enkita vandhuru papa😭💗 Un kutty paiyan wait panran di ammeyyy😭😭</p>
+                <img src="https://media1.tenor.com/m/UXLmgQdkDesAAAAd/robert-bri.gif" alt="Cat Flower" style="width: 80px; height: 80px; margin-bottom: 0;">
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Function to switch between screens
+        function nextScreen(screenNumber) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            // Show target screen
+            document.getElementById('screen-' + screenNumber).classList.add('active');
+        }
+
+        // Function to handle the forgiveness meter interaction
+        function fillMeter() {
+            const bar = document.getElementById('forgive-bar');
+            const text = document.getElementById('forgive-text');
+            
+            // Fill the bar to 100%
+            bar.style.width = '100%';
+            text.innerText = '100% FORGIVEN';
+            
+            // Wait 1.5 seconds, then automatically move to the final letter
+            setTimeout(() => {
+                nextScreen(6);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
